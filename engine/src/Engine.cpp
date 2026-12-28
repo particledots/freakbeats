@@ -150,9 +150,9 @@ namespace freaks
 
     int Engine::waveAt (int input, Tick t) const
     {
-        int i = numWaves[input] - 1;
-        while (i >= 0 && waves[input][(std::size_t) i].at > t) --i;
-        return i;
+        const auto begin = waves[input].begin(), end = begin + numWaves[input];
+        if (begin == end || (end - 1)->at <= t) return numWaves[input] - 1;                       // nearly always
+        return (int) (std::upper_bound (begin, end, t, [] (Tick v, const Wave& w) { return v < w.at; }) - begin) - 1;
     }
 
     Rate Engine::rateAt (int input, Tick t) const
@@ -276,7 +276,11 @@ namespace freaks
         int& n = numWaves[input];
         while (n > 0 && w[(std::size_t) n - 1].at >= at) --n;                 // the same moment: only the last word counts
         if ((n > 0 ? w[(std::size_t) n - 1].note : -1) == note) return;       // still the same key: its wave goes on
-        if (n == kMaxWaves) { std::move (w.begin() + 1, w.end(), w.begin()); --n; }
+        if (n == kMaxWaves)                                                   // full: the older half goes, all at once
+        {
+            std::copy (w.begin() + n / 2, w.end(), w.begin());
+            n -= n / 2;
+        }
         Tick edges = 0;
         if (n > 0) { const auto& p = w[(std::size_t) n - 1]; edges = p.base + keyRate (plan, input, p.note).edgesIn (std::max ((Tick) 0, at - 1 - p.at)); }
         // The wave starts high; an input without a key ends low.
@@ -390,9 +394,9 @@ namespace freaks
 
     // A setting has changed. The rings are worked out with the new ones; a sounding note keeps its pitch and ends when its light
     // does, or after its length.
-    void Engine::settle (const Settings& s, double q)
+    void Engine::settle (const Settings& s, double q, bool recount)
     {
-        rebuildWaves();
+        if (recount) rebuildWaves();
         catchUp (q);
         for (int r = 0; r < kRings; ++r)
         {
@@ -541,6 +545,8 @@ namespace freaks
         const double qps = bpm / 60.0 / b.sampleRate;
         const Plan now = planFor (s, barTicksFor (b.beats, b.beatUnit), bpm);
         const bool changed = ! (now == plan);
+        // A new tempo leaves the edges of keys already let go as they were counted; only another setting counts them again.
+        const bool recount = now.keys[0] != plan.keys[0] || now.keys[1] != plan.keys[1] || now.down[0] != plan.down[0] || now.down[1] != plan.down[1] || plan.milliBpm == 0;
         plan = now;
 
         const int last = b.numSamples - 1;
@@ -568,9 +574,9 @@ namespace freaks
                 else forgetKeys();
                 jumpTo (s, cameRound ? std::min (b.ppq, b.loopStart) : b.ppq, g, out);
             }
-            else if (changed) settle (s, b.ppq);
+            else if (changed) settle (s, b.ppq, recount);
         }
-        else if (changed) settle (s, b.ppq);
+        else if (changed) settle (s, b.ppq, recount);
         previousQps = qps;
         previousSamples = b.numSamples;
 

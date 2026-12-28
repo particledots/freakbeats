@@ -42,7 +42,13 @@ namespace freaks
     {
         Tick num = 0, den = 1;
         bool moves() const { return num > 0; }
-        Tick edgesIn (Tick t) const { return num > 0 ? (Tick) ((Big) t * num / den) : 0; }                   // whole ones, t >= 0
+        Tick edgesIn (Tick t) const                                                                          // whole ones, t >= 0
+        {
+            if (num <= 0) return 0;
+            Tick product = 0;
+            if (! __builtin_mul_overflow (t, num, &product)) return product / den;                           // the same result, faster
+            return (Tick) ((Big) t * num / den);
+        }
         Tick timeOf (Tick edge) const { return (Tick) (((Big) edge * den + num - 1) / num); }                // the first tick at which there are that many
         bool fasterThan (Tick spacing) const { return (Big) num * spacing > (Big) den; }                     // edges closer together than this
         bool operator== (const Rate& o) const { return num == o.num && den == o.den; }

@@ -78,7 +78,7 @@ Scale, Key, the MIDI channels or the zoom. Opening a project never loads one: it
 - Everything is counted in whole numbers (960,000 to a quarter note), so Apple Silicon and Intel agree exactly. Every build proves it: one
   number worked out from 188,000 note messages must be the same on Linux, on an Intel Mac and on an Apple Silicon Mac.
 - **Limit 1: keys.** If you start playing between two restarts, keys recorded earlier in that stretch have not been heard, so that
-  stretch can differ until the next restart.
+  stretch can differ until the next restart. The last 256 key changes of a stretch are always remembered, older ones may be dropped.
 - **Limit 2: a tempo that changes** within a stretch, with Free rate or Keys: the count is worked out with the tempo of now, so the pattern
   shifts. Tempo clocks are not affected.
 - **Limit 3: a control that is moving.** Logic hands a moving control over once per audio buffer, so another buffer size can catch it at a

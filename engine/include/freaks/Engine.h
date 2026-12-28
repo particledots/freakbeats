@@ -200,7 +200,7 @@ namespace freaks
 
         void playVisit (const Settings&, Tick at, int offset, Sink&);
         void catchUp (double q);
-        void settle (const Settings&, double q);                            // after a changed setting
+        void settle (const Settings&, double q, bool recount);                            // after a changed setting
         void jumpTo (const Settings&, double q, const Segment&, Sink&);
         void render (const Settings&, const Segment&, const InputEvent*, int numEvents, int upTo, Sink&);
         void takeEvent (const InputEvent&, int index, double q, bool useKeys, bool running, Sink&);
@@ -216,7 +216,7 @@ namespace freaks
         std::uint8_t voiceCount[17][128] {};             // our notes on, per channel (1..16) and pitch
         bool passedOn[16][128] {};                       // keys passed on and still down
 
-        static constexpr int kMaxWaves = 1024;
+        static constexpr int kMaxWaves = 512;
         std::array<Wave, kMaxWaves> waves[2] {};
         int numWaves[2] = { 0, 0 };
         bool held[128] {};

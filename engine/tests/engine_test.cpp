@@ -721,18 +721,18 @@ static void testCpu()
 {
     using clk = std::chrono::steady_clock;
     double worst = 0.0;
-    const char* names[] = { "defaults, 256-sample blocks", "2000 Hz twice, 240 bpm, 64-sample blocks", "keys in every block, 64-sample blocks", "a knob automated all the time, no restart, bar 2000, 64-sample blocks" };
-    for (int kind = 0; kind < 4; ++kind)
+    const char* names[] = { "defaults, 256-sample blocks", "2000 Hz twice, 240 bpm, 64-sample blocks", "keys in every block, 64-sample blocks", "a knob automated all the time, no restart, bar 2000, 64-sample blocks", "a key on every 1/32 note while the tempo moves, 128-sample blocks" };
+    for (int kind = 0; kind < 5; ++kind)
     {
         Host h;
         if (kind == 1) { h.s.source[0] = h.s.source[1] = sourceFree; h.s.free[0] = h.s.free[1] = kFreeSteps - 1; h.s.fine[1] = -37; h.bpm = 240.0; h.s.restart = restartOff; }
-        if (kind == 2) { h.s.source[0] = h.s.source[1] = sourceKeys; h.s.down[0] = h.s.down[1] = 5; h.s.restart = restart32; }
+        if (kind == 2 || kind == 4) { h.s.source[0] = h.s.source[1] = sourceKeys; h.s.down[0] = h.s.down[1] = 5; h.s.restart = restart32; }
         if (kind == 3) { h.s = clocks (clock16, clock16D); h.s.restart = restartOff; h.ppq = 8000.0; }
         const std::vector<InputEvent> ev { { 0, InputEvent::noteOn, 0, 60 }, { 20, InputEvent::noteOff, 0, 60 } };
-        const int n = kind == 0 ? 256 : 64;
+        const int n = kind == 0 ? 256 : (kind == 4 ? 128 : 64);
         const double seconds = 60.0;
         const auto t0 = clk::now();
-        for (long long i = 0; i < (long long) (seconds * h.sr / n); ++i) { if (kind == 3) h.s.fine[0] = (int) (i % 1001); h.block (n, kind == 2 ? ev : std::vector<InputEvent> {}); if (h.r.all.size() > 50000) h.r.all.clear(); }
+        for (long long i = 0; i < (long long) (seconds * h.sr / n); ++i) { if (kind == 3) h.s.fine[0] = (int) (i % 1001); if (kind == 4) h.bpm = 100.0 + (double) (i % 4000) / 100.0; h.block (n, kind == 2 || (kind == 4 && i % 24 == 0) ? ev : std::vector<InputEvent> {}); if (h.r.all.size() > 50000) h.r.all.clear(); }
         const double load = 100.0 * std::chrono::duration<double> (clk::now() - t0).count() / seconds;
         std::printf ("CPU: %s: %.4f %% of one core\n", names[kind], load);
         worst = std::max (worst, load);
