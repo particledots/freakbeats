@@ -6,7 +6,7 @@ and is not affiliated with Nonlinearcircuits. The module has no firmware; its pu
 
 In Logic: a MIDI FX slot of a Software Instrument track, **Audio Units > particledots > Freaks Beat**.
 
-Status: **version 0.1.0 (milestone 1 of 1), built 2026-12-27, not yet tested in Logic.**
+Status: **version 0.1.0 (milestone 1 of 1), finished. Tested in Logic Pro on 2026-12-28, on both Macs: everything works as described.**
 
 ## What it does
 
@@ -156,6 +156,19 @@ once into a stored picture; 30 times a second each live part looks at the plugin
   really does; drawing cost. Pictures: artifact **FreaksBeat-panel-pictures**.
 - **macOS build**: universal, macOS 11 or newer, ad-hoc signed; `auval -v aumi Frbt Pdot` on Apple Silicon and on Intel; pluginval at
   strictness 5 (AU and VST3); the name as macOS reads it; the package.
+
+## Tested in Logic
+
+2026-12-28, build `feb018c`, by Bryn, on both Macs: an M4 Mac mini (macOS Tahoe, Logic Pro 11.2.2) and an Intel Mac (macOS 12.7.8, Logic
+Pro 10.7.8). Every step works as described; no issues, no fix needed.
+
+1. Installs with the shared installer and shows up under Audio Units > particledots.
+2. First load: Play with no notes held makes the rings turn clockwise and play in C minor.
+3. An 8-bar cycle plays the same notes on both passes; Stop leaves silence.
+4. IN 1 on 1/16 (now the faster one) turns the rings anticlockwise.
+5. Slow Drift, Carousel, Low Wheel and Beating Pair play, and leave Scale and Key alone.
+6. Hold a Note: holding C4 turns the rings clockwise, and the key itself is not heard.
+7. Key and Zoom are still set after saving, closing and reopening the project.
 
 ## Fixed names
 
