@@ -1,0 +1,51 @@
+0 in1Source v1 | IN 1 source | range 0.000..2.000 step 1.000 | default 0.000 | choices Tempo clock;Free rate;Keys
+1 in1Clock v1 | IN 1 clock | range 0.000..16.000 step 1.000 | default 10.000 | choices 4 bars;2 bars;1 bar;1/2 dotted;1/2;1/2T;1/4 dotted;1/4;1/4T;1/8 dotted;1/8;1/8T;1/16 dotted;1/16;1/16T;1/32;1/32T
+2 in1Fine v1 | IN 1 fine | range -1000.000..1000.000 step 1.000 | default 0.000
+3 in1Free v1 | IN 1 free rate | range 0.000..4200.000 step 1.000 | default 2100.000
+4 in1Keys v1 | IN 1 keys | range 0.000..8.000 step 1.000 | default 5.000 | choices True pitch;1 octave down;2 octaves down;3 octaves down;4 octaves down;5 octaves down;6 octaves down;7 octaves down;8 octaves down
+5 in2Source v1 | IN 2 source | range 0.000..2.000 step 1.000 | default 0.000 | choices Tempo clock;Free rate;Keys
+6 in2Clock v1 | IN 2 clock | range 0.000..16.000 step 1.000 | default 11.000 | choices 4 bars;2 bars;1 bar;1/2 dotted;1/2;1/2T;1/4 dotted;1/4;1/4T;1/8 dotted;1/8;1/8T;1/16 dotted;1/16;1/16T;1/32;1/32T
+7 in2Fine v1 | IN 2 fine | range -1000.000..1000.000 step 1.000 | default 0.000
+8 in2Free v1 | IN 2 free rate | range 0.000..4200.000 step 1.000 | default 2050.000
+9 in2Keys v1 | IN 2 keys | range 0.000..8.000 step 1.000 | default 5.000 | choices True pitch;1 octave down;2 octaves down;3 octaves down;4 octaves down;5 octaves down;6 octaves down;7 octaves down;8 octaves down
+10 in2Late v1 | IN 2 starts late | range 0.000..99.000 step 1.000 | default 0.000
+11 restart v1 | Restart | range 0.000..6.000 step 1.000 | default 4.000 | choices Off;1 bar;2 bars;4 bars;8 bars;16 bars;32 bars
+12 fastest v1 | Fastest | range 0.000..5.000 step 1.000 | default 5.000 | choices 1/4;1/8;1/8T;1/16;1/16T;1/32
+13 length v1 | Length | range 0.000..7.000 step 1.000 | default 0.000 | choices As the gate;1/64;1/32;1/16;1/8;1/4;1/2;Until the next
+14 scale v1 | Scale | range 0.000..27.000 step 1.000 | default 5.000 | choices Major (Ionian);Dorian;Phrygian;Lydian;Mixolydian;Aeolian (Natural Minor);Locrian;Harmonic Minor;Melodic Minor;Harmonic Major;Hungarian Minor;Phrygian Dominant;Double Harmonic (Byzantine);Neapolitan Minor;Neapolitan Major;Enigmatic;Major Pentatonic;Minor Pentatonic;Blues;Hirajoshi;In Sen;Kumoi;Iwato;Whole Tone;Octatonic (Whole-Half);Octatonic (Half-Whole);Prometheus;Chromatic
+15 key v1 | Key | range 0.000..11.000 step 1.000 | default 0.000 | choices C;C#;D;D#;E;F;F#;G;G#;A;A#;B
+16 lowest v1 | Lowest note | range 12.000..72.000 step 1.000 | default 36.000
+17 range v1 | Range | range 0.000..5.000 step 1.000 | default 3.000 | choices 1 octave;2 octaves;3 octaves;4 octaves;5 octaves;6 octaves
+18 ring1On v1 | Ring 1 on | range 0.000..1.000 step 1.000 | default 1.000 | switch
+19 ring2On v1 | Ring 2 on | range 0.000..1.000 step 1.000 | default 1.000 | switch
+20 ring3On v1 | Ring 3 on | range 0.000..1.000 step 1.000 | default 1.000 | switch
+21 ring4On v1 | Ring 4 on | range 0.000..1.000 step 1.000 | default 1.000 | switch
+22 ring1Octave v1 | Ring 1 octave | range -3.000..3.000 step 1.000 | default 0.000
+23 ring2Octave v1 | Ring 2 octave | range -3.000..3.000 step 1.000 | default 0.000
+24 ring3Octave v1 | Ring 3 octave | range -3.000..3.000 step 1.000 | default 0.000
+25 ring4Octave v1 | Ring 4 octave | range -3.000..3.000 step 1.000 | default 0.000
+26 ring1Velocity v1 | Ring 1 velocity | range 1.000..127.000 step 1.000 | default 100.000
+27 ring2Velocity v1 | Ring 2 velocity | range 1.000..127.000 step 1.000 | default 96.000
+28 ring3Velocity v1 | Ring 3 velocity | range 1.000..127.000 step 1.000 | default 78.000
+29 ring4Velocity v1 | Ring 4 velocity | range 1.000..127.000 step 1.000 | default 84.000
+30 ring1Channel v1 | Ring 1 channel | range 1.000..16.000 step 1.000 | default 1.000
+31 ring2Channel v1 | Ring 2 channel | range 1.000..16.000 step 1.000 | default 2.000
+32 ring3Channel v1 | Ring 3 channel | range 1.000..16.000 step 1.000 | default 3.000
+33 ring4Channel v1 | Ring 4 channel | range 1.000..16.000 step 1.000 | default 4.000
+34 ring1Gate1 v1 | Ring 1 gate 1 note | range 1.000..49.000 step 1.000 | default 8.000
+35 ring1Gate2 v1 | Ring 1 gate 2 note | range 1.000..49.000 step 1.000 | default 10.000
+36 ring1Gate3 v1 | Ring 1 gate 3 note | range 1.000..49.000 step 1.000 | default 12.000
+37 ring1Gate4 v1 | Ring 1 gate 4 note | range 1.000..49.000 step 1.000 | default 15.000
+38 ring2Gate1 v1 | Ring 2 gate 1 note | range 1.000..49.000 step 1.000 | default 1.000
+39 ring2Gate2 v1 | Ring 2 gate 2 note | range 1.000..49.000 step 1.000 | default 5.000
+40 ring2Gate3 v1 | Ring 2 gate 3 note | range 1.000..49.000 step 1.000 | default 3.000
+41 ring2Gate4 v1 | Ring 2 gate 4 note | range 1.000..49.000 step 1.000 | default 6.000
+42 ring3Gate1 v1 | Ring 3 gate 1 note | range 1.000..49.000 step 1.000 | default 15.000
+43 ring3Gate2 v1 | Ring 3 gate 2 note | range 1.000..49.000 step 1.000 | default 13.000
+44 ring3Gate3 v1 | Ring 3 gate 3 note | range 1.000..49.000 step 1.000 | default 19.000
+45 ring3Gate4 v1 | Ring 3 gate 4 note | range 1.000..49.000 step 1.000 | default 17.000
+46 ring4Gate1 v1 | Ring 4 gate 1 note | range 1.000..49.000 step 1.000 | default 15.000
+47 ring4Gate2 v1 | Ring 4 gate 2 note | range 1.000..49.000 step 1.000 | default 16.000
+48 ring4Gate3 v1 | Ring 4 gate 3 note | range 1.000..49.000 step 1.000 | default 17.000
+49 ring4Gate4 v1 | Ring 4 gate 4 note | range 1.000..49.000 step 1.000 | default 19.000
+50 preset v1 | Preset | range 0.000..12.000 step 1.000 | default 0.000 | choices Init;Clock Shop;Slow Drift;One Light;Carousel;Low Wheel;Half Asleep;Diagonals;Bursts;Beating Pair;Night Radio;Hold a Note;Dotted Orbit

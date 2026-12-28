@@ -1,0 +1,35 @@
+Freaks Beat, version 0.1.0: install and set up
+
+INSTALL (once per Mac)
+1. Unzip.
+2. Open Terminal and run:   xattr -dr com.apple.quarantine ~/Downloads/FreaksBeat-macOS/*
+   (adjust the path if you unzipped elsewhere; this clears the "downloaded from internet" block)
+3. Double-click Install-Unofficial-Plugin.command in this folder. It asks for your Mac password once and installs the
+   Audio Unit (FreaksBeat.component) for all users. It does not install the VST3.
+4. Open Logic. If Freaks Beat is missing: Settings > Plug-in Manager, select Freaks Beat, Reset & Rescan Selection.
+
+FIRST TRY (no key needed)
+5. Make a Software Instrument track with any instrument. Click an empty MIDI FX slot (above the instrument):
+   Audio Units > particledots > Freaks Beat.
+6. Press Play. Four rings turn clockwise and play in C minor. It only runs while Logic plays.
+
+THINGS TO TURN
+- IN 1 and IN 2: give them two different clocks. The further apart they are, the faster the rings turn. If IN 1 is the
+  faster one they turn anticlockwise.
+- Fine: two equal clocks, one of them a little off, give a slow drift: the lights flicker in place and move on now and then.
+- Starts late: two equal clocks in perfect step cancel each other: one note from each ring, then nothing. Set this to 25% and
+  the light flickers instead.
+- Free rate: a speed of its own in hertz, not locked to the tempo, up to 2000. Try 440 against 441.
+- Keys: the notes you hold are the speeds. IN 1 takes the lowest one you hold, IN 2 the highest, so an interval sets how the
+  rings turn. They are not heard themselves. With no key held that input stands still.
+
+GOOD TO KNOW
+- Knobs: drag up or down; hold Shift for fine moves; double-click for the default. The gates' notes, Octave, Velocity, Channel
+  and Starts late: drag up or down; double-click for the default.
+- Fastest: no ring plays more than one note in this time, however fast the inputs are.
+- Restart: everything begins again every so many bars. So the same bar always plays the same notes.
+- Scale on Chromatic turns the scale off.
+- Preset: Init and twelve presets. They never change Scale, Key or the channels. Choosing the preset already shown loads it
+  again. "Hold a Note" plays by itself; hold a key to bend it.
+- A ring that is off is silent, but its lights go on turning.
+- Dimmed controls do nothing with the present settings.
